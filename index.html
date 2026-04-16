@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Experience paradise at Siam Serenity Resort, a luxury beachfront hotel on the pristine shores of Thailand. Book your dream tropical getaway today.">
+  <meta name="keywords" content="Thailand hotel, beach resort, luxury accommodation, tropical vacation, beachfront hotel">
+  <title>Siam Serenity Resort | Luxury Beach Hotel in Thailand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a5c4c;
+      --primary-light: #2d7a68;
+      --accent: #d4a853;
+      --background: #faf8f5;
+      --foreground: #1a1a1a;
+      --muted: #6b7280;
+      --card: #ffffff;
+      --border: #e5e2dc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 1rem 2rem;
+    }
+
+    nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--foreground);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('/images/hero-beach.jpg') center/cover no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.5));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--primary);
+    }
+
+    .btn-white:hover {
+      background: var(--background);
+    }
+
+    /* Quick Booking Bar */
+    .booking-bar {
+      background: var(--card);
+      padding: 1.5rem 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      max-width: 1000px;
+      margin: -4rem auto 4rem;
+      position: relative;
+      z-index: 20;
+    }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) auto;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      background: var(--background);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 2rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--foreground);
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Welcome Section */
+    .welcome {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .welcome-image {
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .welcome-image img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+
+    .welcome-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .welcome-content p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Amenities Grid */
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .amenity-card {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 1rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .amenity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .amenity-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.5rem;
+    }
+
+    .amenity-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .amenity-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Rooms Section */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .room-card {
+      background: var(--card);
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .room-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .room-image {
+      height: 250px;
+      overflow: hidden;
+    }
+
+    .room-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .room-card:hover .room-image img {
+      transform: scale(1.05);
+    }
+
+    .room-content {
+      padding: 1.5rem;
+    }
+
+    .room-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .room-content p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .room-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .price span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 250px);
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    /* CTA Section */
+    .cta {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: white;
+    }
+
+    .cta p {
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--foreground);
+      color: white;
+      padding: 4rem 2rem 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      max-width: 1280px;
+      margin: 0 auto 3rem;
+    }
+
+    .footer-brand h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: white;
+    }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-section h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-section a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-section a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none;
+      }
+
+      .booking-form {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .welcome {
+        grid-template-columns: 1fr;
+      }
+
+      .amenities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .rooms-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .booking-form {
+        grid-template-columns: 1fr;
+      }
+
+      .amenities-grid,
+      .rooms-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+
+      .gallery-item:first-child {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="/" class="logo">Siam Serenity</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/rooms">Rooms</a></li>
+        <li><a href="/booking">Booking</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+      <a href="/booking" class="btn btn-primary">Book Now</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Paradise Awaits You</h1>
+      <p>Experience the ultimate luxury beachfront escape at Siam Serenity Resort on the pristine shores of Thailand</p>
+      <div class="hero-buttons">
+        <a href="/booking" class="btn btn-white">Book Your Stay</a>
+        <a href="/rooms" class="btn btn-outline" style="border-color: white; color: white;">Explore Rooms</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Booking Bar -->
+  <div class="booking-bar">
+    <form class="booking-form">
+      <div class="form-group">
+        <label>Check In</label>
+        <input type="date" required>
+      </div>
+      <div class="form-group">
+        <label>Check Out</label>
+        <input type="date" required>
+      </div>
+      <div class="form-group">
+        <label>Guests</label>
+        <select>
+          <option>1 Guest</option>
+          <option>2 Guests</option>
+          <option>3 Guests</option>
+          <option>4 Guests</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Room Type</label>
+        <select>
+          <option>Any Room</option>
+          <option>Deluxe Garden</option>
+          <option>Ocean View Suite</option>
+          <option>Beachfront Villa</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Check Availability</button>
+    </form>
+  </div>
+
+  <!-- Welcome Section -->
+  <section>
+    <div class="container">
+      <div class="welcome">
+        <div class="welcome-image">
+          <img src="/images/pool.jpg" alt="Resort infinity pool">
+        </div>
+        <div class="welcome-content">
+          <h2>Welcome to Siam Serenity Resort</h2>
+          <p>Nestled along the pristine shores of Thailand, Siam Serenity Resort offers an unparalleled luxury experience where traditional Thai hospitality meets modern elegance.</p>
+          <p>Our beachfront sanctuary features world-class amenities, exquisite dining, and breathtaking views of the Andaman Sea. Whether you seek adventure or relaxation, our dedicated team ensures every moment exceeds your expectations.</p>
+          <a href="/about" class="btn btn-primary" style="margin-top: 1rem;">Discover Our Story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities Section -->
+  <section style="background: var(--card);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Resort Amenities</h2>
+        <p>Everything you need for the perfect tropical getaway</p>
+      </div>
+      <div class="amenities-grid">
+        <div class="amenity-card">
+          <div class="amenity-icon">&#127754;</div>
+          <h3>Private Beach</h3>
+          <p>Exclusive access to pristine white sand beach</p>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">&#127946;</div>
+          <h3>Infinity Pool</h3>
+          <p>Oceanfront pool with stunning sunset views</p>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">&#128134;</div>
+          <h3>Wellness Spa</h3>
+          <p>Traditional Thai massage and treatments</p>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">&#127860;</div>
+          <h3>Fine Dining</h3>
+          <p>Fresh seafood and authentic Thai cuisine</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms Section -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <h2>Accommodations</h2>
+        <p>Choose from our selection of luxurious rooms and villas</p>
+      </div>
+      <div class="rooms-grid">
+        <div class="room-card">
+          <div class="room-image">
+            <img src="/images/room-deluxe.jpg" alt="Deluxe Garden Room">
+          </div>
+          <div class="room-content">
+            <h3>Deluxe Garden</h3>
+            <p>45 sqm of elegant comfort with private garden terrace</p>
+            <div class="room-price">
+              <span class="price">$180 <span>/ night</span></span>
+              <a href="/rooms" class="btn btn-outline">View Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="room-card">
+          <div class="room-image">
+            <img src="/images/room-oceanview.jpg" alt="Ocean View Suite">
+          </div>
+          <div class="room-content">
+            <h3>Ocean View Suite</h3>
+            <p>65 sqm suite with panoramic sea views and balcony</p>
+            <div class="room-price">
+              <span class="price">$280 <span>/ night</span></span>
+              <a href="/rooms" class="btn btn-outline">View Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="room-card">
+          <div class="room-image">
+            <img src="/images/room-villa.jpg" alt="Beachfront Villa">
+          </div>
+          <div class="room-content">
+            <h3>Beachfront Villa</h3>
+            <p>120 sqm private villa with pool and beach access</p>
+            <div class="room-price">
+              <span class="price">$450 <span>/ night</span></span>
+              <a href="/rooms" class="btn btn-outline">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section style="background: var(--card);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Experience Paradise</h2>
+        <p>Glimpses of unforgettable moments at Siam Serenity</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="/images/beach.jpg" alt="Beach view">
+        </div>
+        <div class="gallery-item">
+          <img src="/images/spa.jpg" alt="Spa treatment">
+        </div>
+        <div class="gallery-item">
+          <img src="/images/restaurant.jpg" alt="Restaurant dining">
+        </div>
+        <div class="gallery-item">
+          <img src="/images/pool.jpg" alt="Pool area">
+        </div>
+        <div class="gallery-item">
+          <img src="/images/room-villa.jpg" alt="Villa interior">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="container">
+      <h2>Ready to Experience Paradise?</h2>
+      <p>Book your dream getaway today and receive exclusive rates, complimentary breakfast, and a special welcome amenity.</p>
+      <a href="/booking" class="btn btn-white">Reserve Your Stay</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Siam Serenity Resort</h3>
+        <p>A luxury beachfront sanctuary where traditional Thai hospitality meets modern elegance on the pristine shores of Thailand.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/rooms">Rooms & Suites</a></li>
+          <li><a href="/booking">Book Now</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Experience</h4>
+        <ul>
+          <li><a href="#">Dining</a></li>
+          <li><a href="#">Spa & Wellness</a></li>
+          <li><a href="#">Activities</a></li>
+          <li><a href="#">Events</a></li>
+          <li><a href="#">Special Offers</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <ul>
+          <li>123 Beach Road</li>
+          <li>Phuket, Thailand 83000</li>
+          <li>+66 76 123 456</li>
+          <li>info@siamserenity.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Siam Serenity Resort. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
